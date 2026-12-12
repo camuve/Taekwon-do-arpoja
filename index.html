@@ -1,15 +1,60 @@
-<!doctype html><html lang="fi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><title>Taekwon-Do-tekniikka-arpoja</title><style>
-:root{--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#68738a;--accent:#2457d6;--line:#dce2ee}*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:20px 14px;display:grid;place-items:center;font-family:system-ui,sans-serif;background:radial-gradient(circle at top,#e4ebff 0,var(--bg) 48%);color:var(--ink)}main{width:min(100%,720px);background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,5vw,42px);box-shadow:0 18px 55px #17203312}.eyebrow{color:var(--accent);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.76rem}h1{margin:10px 0 8px;font-size:clamp(1.8rem,5vw,2.7rem)}.intro{margin:0 0 28px;color:var(--muted);line-height:1.6}h2{font-size:1rem;margin:0 0 12px}.gups{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.gup-option input{position:absolute;opacity:0}.gup-option label{display:flex;align-items:center;justify-content:center;min-height:58px;border:2px solid var(--line);border-radius:13px;cursor:pointer;font-weight:750}.gup-option input:checked+label{color:white;background:var(--accent);border-color:var(--accent)}.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:14px 0 22px}.hint{font-size:.88rem;color:var(--muted);flex:1 1 250px}.toggle{display:flex;gap:8px;align-items:center;font-size:.9rem;font-weight:650}button{border:0;border-radius:13px;width:100%;min-height:56px;padding:16px 20px;background:var(--accent);color:white;font:inherit;font-weight:800;cursor:pointer;margin-top:8px}button.secondary{background:#e9eefb;color:var(--ink);border:1px solid #d5def4}.result{margin-top:22px;padding:22px;border-radius:16px;background:#f0f4ff;border:1px solid #dce6ff;min-height:140px}.result-label{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:800}#technique{font-size:clamp(1.3rem,4vw,2rem);font-weight:850;margin-top:8px;overflow-wrap:anywhere}#resultMeta,.muted{color:var(--muted);margin-top:7px;font-size:.9rem}.status{min-height:1.4em;color:#a13b24;font-size:.9rem}.timer-panel{margin:18px 0 20px;padding:18px;border:1px solid var(--line);border-radius:16px;background:#fbfcff}.timer-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.timer-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.voice-choice{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px;margin:5px 5px 5px 0}@media(max-width:520px){body{display:block}.gups{grid-template-columns:repeat(2,1fr)}.timer-actions{grid-template-columns:1fr}}
-</style></head><body><main>
-<div class="eyebrow">Taekwon-Do · Harjoittelu</div><h1>Tekniikka-arpoja</h1><p class="intro">Valitse yksi tai useampi gup-vyöarvo ja arvo niihin kuuluva tekniikka harjoittelua varten.</p>
-<section><h2>Valitse gup-arvot</h2><div class="gups" id="gupChoices"></div><div class="controls"><p class="hint">Napauta vyöarvoja valitaksesi yhden tai useamman. Valitut vyöarvot näkyvät sinisinä.</p><label class="toggle"><input id="includeLower" type="checkbox"> Sisällytä myös alemmat gupit</label></div></section>
-<section class="timer-panel"><div class="timer-row"><h2>Harjoittelun asetukset</h2><label><input id="timerEnabled" type="checkbox"> Ajastin käyttöön</label></div><label style="display:block;margin-top:12px"><input id="voiceEnabled" type="checkbox" checked> <span id="voiceLabel">Ääni päällä</span></label><div style="margin-top:10px"><label class="voice-choice"><input type="radio" name="voiceMode" value="robot" checked> Robotti</label><label class="voice-choice"><input type="radio" name="voiceMode" value="korean"> Korea (한국어)</label></div><div id="timerSettings" hidden><div class="timer-row" style="margin-top:16px"><strong>Uusi tekniikka joka</strong><span id="intervalValue">30 s</span></div><input id="intervalSlider" type="range" min="30" max="120" step="5" value="30" style="width:100%"><div class="muted">30 sekuntia – 2 minuuttia</div><div class="timer-actions"><button id="startTimerButton">Käynnistä harjoittelu</button><button id="stopTimerButton" class="secondary" disabled>Pysäytä</button></div><p id="countdown" class="muted">Ajastin ei ole käynnissä.</p></div></section>
-<button id="drawButton">Arvo tekniikka</button><button id="crossDrawButton" class="secondary">Arvo ristiin</button>
-<div class="result" aria-live="polite"><div class="result-label">Arvottu tekniikka</div><div id="techniqueHangul" lang="ko"></div><div id="technique">Valitse gup ja arvo tekniikka</div><div id="resultMeta"></div></div><p id="status" class="status" role="status"></p><footer class="muted">Ajastin ja puhe ovat valinnaisia. Voit arpoa tekniikoita myös käsin ilman ajastinta.</footer>
-</main><script>
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Taekwon-Do-tekniikka-arpoja</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#68738a;--accent:#2457d6;--line:#dce2ee}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:20px 14px;display:grid;place-items:center;font-family:system-ui,sans-serif;background:radial-gradient(circle at top,#e4ebff 0,var(--bg) 48%);color:var(--ink)}
+main{width:min(100%,720px);background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,5vw,42px);box-shadow:0 18px 55px #17203312}
+.eyebrow{color:var(--accent);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.76rem}h1{margin:10px 0 8px;font-size:clamp(1.8rem,5vw,2.7rem)}.intro{margin:0 0 28px;color:var(--muted);line-height:1.6}h2{font-size:1rem;margin:0 0 12px}
+.gups{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.gup-option input{position:absolute;opacity:0}.gup-option label{display:flex;align-items:center;justify-content:center;min-height:58px;border:2px solid var(--line);border-radius:13px;cursor:pointer;font-weight:750}.gup-option input:checked+label{color:white;background:var(--accent);border-color:var(--accent)}
+.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:14px 0 22px}.hint{font-size:.88rem;color:var(--muted);flex:1 1 250px}.toggle{display:flex;gap:8px;align-items:center;font-size:.9rem;font-weight:650}
+button{border:0;border-radius:13px;width:100%;min-height:56px;padding:16px 20px;background:var(--accent);color:white;font:inherit;font-weight:800;cursor:pointer;margin-top:8px}button.secondary{background:#e9eefb;color:var(--ink);border:1px solid #d5def4}
+.result{margin-top:22px;padding:22px;border-radius:16px;background:#f0f4ff;border:1px solid #dce6ff;min-height:140px}.result-label{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:800}#technique{font-size:clamp(1.3rem,4vw,2rem);font-weight:850;margin-top:8px;overflow-wrap:anywhere}#resultMeta,.muted{color:var(--muted);margin-top:7px;font-size:.9rem}.status{min-height:1.4em;color:#a13b24;font-size:.9rem}
+.timer-panel{margin:18px 0 20px;padding:18px;border:1px solid var(--line);border-radius:16px;background:#fbfcff}.timer-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.timer-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.voice-choice{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px;margin:5px 5px 5px 0}
+@media(max-width:520px){body{display:block}.gups{grid-template-columns:repeat(2,1fr)}.timer-actions{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<div class="eyebrow">Taekwon-Do · Harjoittelu</div>
+<h1>Tekniikka-arpoja</h1>
+<p class="intro">Valitse yksi tai useampi gup-vyöarvo ja arvo niihin kuuluva tekniikka harjoittelua varten.</p>
+<section>
+<h2>Valitse gup-arvot</h2><div class="gups" id="gupChoices"></div>
+<div class="controls">
+<p class="hint">Napauta vyöarvoja valitaksesi yhden tai useamman. Valitut vyöarvot näkyvät sinisinä.</p>
+<div style="display:grid;gap:10px">
+<label class="toggle"><input id="includeLower" type="checkbox"> Sisällytä myös alemmat gupit</label>
+<label class="toggle"><input id="includeCross" type="checkbox"> Arvo tekniikat ristiin</label>
+</div>
+</div>
+</section>
+<section class="timer-panel">
+<div class="timer-row"><h2>Harjoittelun asetukset</h2><label><input id="timerEnabled" type="checkbox"> Ajastin käyttöön</label></div>
+<label style="display:block;margin-top:12px"><input id="voiceEnabled" type="checkbox" checked> <span id="voiceLabel">Ääni päällä</span></label>
+<div style="margin-top:10px">
+<label class="voice-choice"><input type="radio" name="voiceMode" value="robot" checked> Suomi (robottiääni)</label>
+<label class="voice-choice"><input type="radio" name="voiceMode" value="korean"> Korea (한국어)</label>
+</div>
+<div id="timerSettings" hidden>
+<div class="timer-row" style="margin-top:16px"><strong>Uusi tekniikka joka</strong><span id="intervalValue">30 s</span></div>
+<input id="intervalSlider" type="range" min="30" max="120" step="5" value="30" style="width:100%">
+<div class="muted">30 sekuntia – 2 minuuttia</div>
+<div class="timer-actions"><button id="startTimerButton">Käynnistä harjoittelu</button><button id="stopTimerButton" class="secondary" disabled>Pysäytä</button></div>
+<p id="countdown" class="muted">Ajastin ei ole käynnissä.</p>
+</div>
+</section>
+<button id="drawButton">Arvo tekniikka</button>
+<div class="result" aria-live="polite"><div class="result-label">Arvottu tekniikka</div><div id="techniqueHangul" lang="ko"></div><div id="technique">Valitse gup ja arvo tekniikka</div><div id="resultMeta"></div></div>
+<p id="status" class="status" role="status"></p>
+<footer class="muted">Ajastin ja puhe ovat valinnaisia. Voit arpoa tekniikoita myös käsin ilman ajastinta.</footer>
+</main>
+<script>
 const GUPS=["10","9","8","7","6","5","4","3","2","1"];
-const DATA=
-{
+const DATA={
 "10":{"Käsitekniikat":["Gonnun so palmok najunde makgi","Gonnun so sonkal najunde bakuro makgi","Gonnun so kaunde an palmok makgi","Niunja so kaunde an palmok makgi","Gonnun so kaunde bakat palmok makgi","Gonnun so kaunde baro jirugi","Gonnun so kaunde bandae jirugi"],"Jalkatekniikat":["Apcha olligi","Apcha busigi"]},
 "9":{"Käsitekniikat":["Niunja so kaunde baro jirugi","Niunja so kaunde bandae jirugi","Gonnun so kaunde sonkal makgi"]},
 "8":{"Käsitekniikat":["Niunja so kaunde palmok daebi makgi","Niunja so kaunde sonkal daebi makgi","Gonnun so nopunde baro jirugi","Niunja so sang palmok makgi","Gonnun so nopunde chookyo makgi","Niunja so kaunde sonkal bakuro taerigi","Niunja so kaunde yop joomuk bakuro taerigi","Annun so kaunde baro jirugi"],"Jalkatekniikat":["Yop apcha busigi","Dollyo chagi","Yop dollyo chagi","Yopcha jirugi","Naeryo chagi","Yopcha olligi","Twimyo apcha busigi"]},
@@ -21,38 +66,28 @@ const DATA=
 "2":{"Käsitekniikat":["Annun so kaunde sonbadak miro makgi","Niunja so ollyo jirugi","Soo jik so sonkal naeryo taerigi","Niunja so yop palkup tulgi","Moa so an palmok nopunde makgi"],"Jalkatekniikat":["Bituro chagi","Bandal chagi","Golcho chagi","Sewo chagi","Noollo chagi","Twimyo bandae dollyo chagi"]},
 "1":{"Käsitekniikat":["Gonnun so nopunde sonkal ap taerigi","Gonnun so nopunde sonkal dung ap taerigi","Annun so bakat palmok ap makgi","Niunja so kaunde kyocha sonkal momchau makgi","Gonnun so sang sonbadak ollyo makgi"],"Potkutekniikat":["Twimyo tora yopcha jirugi"]}
 };
-
 const choices=document.getElementById("gupChoices");
 GUPS.forEach(g=>{const w=document.createElement("div");w.className="gup-option";const i=document.createElement("input");i.type="checkbox";i.name="gup";i.value=g;i.id="gup-"+g;const l=document.createElement("label");l.htmlFor=i.id;l.textContent=g+". gup";w.append(i,l);choices.append(w);});
 const techniqueEl=document.getElementById("technique"),hangulEl=document.getElementById("techniqueHangul"),metaEl=document.getElementById("resultMeta"),statusEl=document.getElementById("status");
 function eligibleGups(){const s=[...document.querySelectorAll('input[name="gup"]:checked')].map(x=>x.value);if(!s.length)return[];return document.getElementById("includeLower").checked?GUPS.filter(g=>s.some(n=>Number(g)>=Number(n))):s;}
-function say(name){if(!document.getElementById("voiceEnabled").checked||!("speechSynthesis"in window))return;const mode=document.querySelector('input[name="voiceMode"]:checked')?.value||"robot";const u=new SpeechSynthesisUtterance(name);u.lang=mode==="korean"?"ko-KR":"en-US";u.rate=.88;window.speechSynthesis.cancel();window.speechSynthesis.speak(u);}
+function say(name){if(!document.getElementById("voiceEnabled").checked||!("speechSynthesis"in window))return;const mode=document.querySelector('input[name="voiceMode"]:checked')?.value||"robot";const u=new SpeechSynthesisUtterance(name);u.lang=mode==="korean"?"ko-KR":"fi-FI";u.rate=.88;window.speechSynthesis.cancel();window.speechSynthesis.speak(u);}
 function show(name,meta,announce=true){hangulEl.textContent="";techniqueEl.textContent=name;metaEl.textContent=meta;if(announce)say(name);}
 function drawTechnique({announce=true}={}){statusEl.textContent="";const gs=eligibleGups();if(!gs.length){techniqueEl.textContent="Valitse ensin vähintään yksi gup";metaEl.textContent="";statusEl.textContent="Napauta yllä vähintään yhtä vyöarvoa.";return false;}const pool=gs.flatMap(g=>Object.entries(DATA[g]||{}).flatMap(([cat,names])=>names.map(name=>({name,g,cat}))));if(!pool.length)return false;const x=pool[Math.floor(Math.random()*pool.length)];show(x.name,`${x.g}. gup · ${x.cat}`,announce);return true;}
-function drawCrossTechnique({announce=true}={}){
- statusEl.textContent="";const gs=eligibleGups();if(!gs.length){techniqueEl.textContent="Valitse ensin vähintään yksi gup";metaEl.textContent="";statusEl.textContent="Valitse vähintään yksi vyöarvo.";return false;}
- const stanceNames=["Gonnun so","Niunja so","Annun so","Moa so","Gojung so","Kyocha so","Dwitbal so","Nachuo so","Soo jik so"];
- const heights=["najunde","kaunde","nopunde"],stances=new Set(),parts=new Map();
- gs.forEach(g=>(DATA[g]?.["Käsitekniikat"]||[]).forEach(full=>{
-  const stance=stanceNames.find(s=>full.toLowerCase().startsWith(s.toLowerCase()+" "));if(!stance)return;
-  let rest=full.slice(stance.length).trim();stances.add(stance);
-  const height=heights.find(h=>rest.toLowerCase().startsWith(h+" "))||null;if(height)rest=rest.slice(height.length).trim();
-  if(!rest)return;const key=(height||"")+"|"+rest;
-  if(!parts.has(key))parts.set(key,{height,rest,source:new Set()});parts.get(key).source.add(g);
- }));
- const ss=[...stances],pp=[...parts.values()];if(!ss.length||!pp.length){techniqueEl.textContent="Ristiinarvontaan ei löytynyt tekniikoita";metaEl.textContent="";statusEl.textContent="Valituista vyöarvoista ei löytynyt tunnistettavia käsitetekniikoita.";return false;}
- const stance=ss[Math.floor(Math.random()*ss.length)],part=pp[Math.floor(Math.random()*pp.length)],result=[stance,part.height,part.rest].filter(Boolean).join(" ");
- const src=[...part.source].sort((a,b)=>Number(a)-Number(b));show(result,`Ristiinarvonta · käsitetekniikan osa valitusta ${src.join(", ")}. gupista`,announce);return true;
-}
-document.getElementById("drawButton").addEventListener("click",()=>drawTechnique());
-document.getElementById("crossDrawButton").addEventListener("click",()=>drawCrossTechnique());
+function drawCrossTechnique({announce=true}={}){statusEl.textContent="";const gs=eligibleGups();if(!gs.length){techniqueEl.textContent="Valitse ensin vähintään yksi gup";metaEl.textContent="";statusEl.textContent="Valitse vähintään yksi vyöarvo.";return false;}
+const stanceNames=["Gonnun so","Niunja so","Annun so","Moa so","Gojung so","Kyocha so","Dwitbal so","Nachuo so","Soo jik so"],heights=["najunde","kaunde","nopunde"],stances=new Set(),parts=new Map();
+gs.forEach(g=>(DATA[g]?.["Käsitekniikat"]||[]).forEach(full=>{const stance=stanceNames.find(s=>full.toLowerCase().startsWith(s.toLowerCase()+" "));if(!stance)return;let rest=full.slice(stance.length).trim();stances.add(stance);const height=heights.find(h=>rest.toLowerCase().startsWith(h+" "))||null;if(height)rest=rest.slice(height.length).trim();if(!rest)return;const key=(height||"")+"|"+rest;if(!parts.has(key))parts.set(key,{height,rest,source:new Set()});parts.get(key).source.add(g);}));
+const ss=[...stances],pp=[...parts.values()];if(!ss.length||!pp.length){techniqueEl.textContent="Ristiinarvontaan ei löytynyt tekniikoita";metaEl.textContent="";statusEl.textContent="Valituista vyöarvoista ei löytynyt tunnistettavia käsitetekniikoita.";return false;}
+const stance=ss[Math.floor(Math.random()*ss.length)],part=pp[Math.floor(Math.random()*pp.length)],result=[stance,part.height,part.rest].filter(Boolean).join(" "),src=[...part.source].sort((a,b)=>Number(a)-Number(b));show(result,`Ristiinarvonta · käsitetekniikan osa valitusta ${src.join(", ")}. gupista`,announce);return true;}
+function drawSelected(){return document.getElementById("includeCross").checked?drawCrossTechnique():drawTechnique();}
+document.getElementById("drawButton").addEventListener("click",drawSelected);
 const timerEnabled=document.getElementById("timerEnabled"),timerSettings=document.getElementById("timerSettings"),slider=document.getElementById("intervalSlider"),intervalValue=document.getElementById("intervalValue"),start=document.getElementById("startTimerButton"),stop=document.getElementById("stopTimerButton"),countdown=document.getElementById("countdown");
 let intervalId=null,countdownId=null,nextAt=0,running=false;
 function stopPractice(){running=false;if(intervalId)clearInterval(intervalId);if(countdownId)clearInterval(countdownId);intervalId=countdownId=null;start.disabled=false;stop.disabled=true;countdown.textContent="Harjoittelu pysäytetty.";if("speechSynthesis"in window)speechSynthesis.cancel();}
 function tick(){if(running)countdown.textContent="Seuraava tekniikka "+Math.max(0,Math.ceil((nextAt-Date.now())/1000))+" s kuluttua";}
-function startPractice(){if(!timerEnabled.checked){statusEl.textContent="Laita ensin Ajastin käyttöön.";return;}if(!document.querySelector('input[name="gup"]:checked')){statusEl.textContent="Valitse ensin vähintään yksi gup.";return;}stopPractice();if(!drawTechnique())return;running=true;start.disabled=true;stop.disabled=false;const ms=Number(slider.value)*1000;nextAt=Date.now()+ms;tick();intervalId=setInterval(()=>{if(!drawTechnique()){stopPractice();return;}nextAt=Date.now()+ms;tick();},ms);countdownId=setInterval(tick,250);}
+function startPractice(){if(!timerEnabled.checked){statusEl.textContent="Laita ensin Ajastin käyttöön.";return;}if(!document.querySelector('input[name="gup"]:checked')){statusEl.textContent="Valitse ensin vähintään yksi gup.";return;}stopPractice();if(!drawSelected())return;running=true;start.disabled=true;stop.disabled=false;const ms=Number(slider.value)*1000;nextAt=Date.now()+ms;tick();intervalId=setInterval(()=>{if(!drawSelected()){stopPractice();return;}nextAt=Date.now()+ms;tick();},ms);countdownId=setInterval(tick,250);}
 timerEnabled.addEventListener("change",()=>{timerSettings.hidden=!timerEnabled.checked;if(!timerEnabled.checked)stopPractice();});
 slider.addEventListener("input",()=>{const n=Number(slider.value);intervalValue.textContent=n<60?n+" s":n===120?"2 min":Math.floor(n/60)+" min "+n%60+" s";});
 document.getElementById("voiceEnabled").addEventListener("change",e=>{document.getElementById("voiceLabel").textContent=e.target.checked?"Ääni päällä":"Ääni pois päältä";if(!e.target.checked&&"speechSynthesis"in window)speechSynthesis.cancel();});
 start.addEventListener("click",startPractice);stop.addEventListener("click",stopPractice);
-</script></main></body></html>
+</script>
+</body></html>
