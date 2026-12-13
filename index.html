@@ -4,53 +4,112 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Taekwon-Do-tekniikka-arpoja</title>
+<meta name="theme-color" content="#f4f6fb">
+<title>Taekwon-Do-harjoitteluarpoja</title>
 <style>
 :root{--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#68738a;--accent:#2457d6;--line:#dce2ee}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:20px 14px;display:grid;place-items:center;font-family:system-ui,sans-serif;background:radial-gradient(circle at top,#e4ebff 0,var(--bg) 48%);color:var(--ink)}
-main{width:min(100%,720px);background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,5vw,42px);box-shadow:0 18px 55px #17203312}
-.eyebrow{color:var(--accent);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.76rem}h1{margin:10px 0 8px;font-size:clamp(1.8rem,5vw,2.7rem)}.intro{margin:0 0 28px;color:var(--muted);line-height:1.6}h2{font-size:1rem;margin:0 0 12px}
-.gups{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.gup-option input{position:absolute;opacity:0}.gup-option label{display:flex;align-items:center;justify-content:center;min-height:58px;border:2px solid var(--line);border-radius:13px;cursor:pointer;font-weight:750}.gup-option input:checked+label{color:white;background:var(--accent);border-color:var(--accent)}
-.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:14px 0 22px}.hint{font-size:.88rem;color:var(--muted);flex:1 1 250px}.toggle{display:flex;gap:8px;align-items:center;font-size:.9rem;font-weight:650}
-button{border:0;border-radius:13px;width:100%;min-height:56px;padding:16px 20px;background:var(--accent);color:white;font:inherit;font-weight:800;cursor:pointer;margin-top:8px}button.secondary{background:#e9eefb;color:var(--ink);border:1px solid #d5def4}
-.result{margin-top:22px;padding:22px;border-radius:16px;background:#f0f4ff;border:1px solid #dce6ff;min-height:140px}.result-label{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:800}#technique{font-size:clamp(1.3rem,4vw,2rem);font-weight:850;margin-top:8px;overflow-wrap:anywhere}#resultMeta,.muted{color:var(--muted);margin-top:7px;font-size:.9rem}.status{min-height:1.4em;color:#a13b24;font-size:.9rem}
-.timer-panel{margin:18px 0 20px;padding:18px;border:1px solid var(--line);border-radius:16px;background:#fbfcff}.timer-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.timer-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.voice-choice{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px;margin:5px 5px 5px 0}
-@media(max-width:520px){body{display:block}.gups{grid-template-columns:repeat(2,1fr)}.timer-actions{grid-template-columns:1fr}}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:20px 14px;display:grid;place-items:center;font-family:system-ui,-apple-system,sans-serif;background:radial-gradient(circle at top,#e4ebff 0,var(--bg) 48%);color:var(--ink)}
+main{width:min(100%,760px);background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,5vw,40px);box-shadow:0 18px 55px #17203312}
+.eyebrow{color:var(--accent);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.76rem}
+h1{margin:10px 0 8px;font-size:clamp(1.8rem,5vw,2.7rem)}.intro{margin:0 0 22px;color:var(--muted);line-height:1.6}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0 24px}.tab{margin:0;background:#e9eefb;color:var(--ink);border:1px solid #d5def4}.tab.active{background:var(--accent);color:white}
+h2{font-size:1rem;margin:0 0 12px}.section{margin:20px 0}.gups{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.gup-option input{position:absolute;opacity:0}.gup-option label{display:flex;align-items:center;justify-content:center;min-height:52px;border:2px solid var(--line);border-radius:13px;cursor:pointer;font-weight:750}.gup-option input:checked+label{color:white;background:var(--accent);border-color:var(--accent)}
+.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:14px 0 20px}.hint,.muted{font-size:.88rem;color:var(--muted);line-height:1.5}.hint{flex:1 1 250px}.toggle{display:flex;gap:8px;align-items:center;font-size:.92rem;font-weight:650;margin:7px 0}
+button{border:0;border-radius:13px;width:100%;min-height:54px;padding:14px 18px;background:var(--accent);color:white;font:inherit;font-weight:800;cursor:pointer;margin-top:8px}
+button.secondary{background:#e9eefb;color:var(--ink);border:1px solid #d5def4}button:disabled{opacity:.5;cursor:not-allowed}
+.result{margin-top:20px;padding:22px;border-radius:16px;background:#f0f4ff;border:1px solid #dce6ff;min-height:135px}.result-label{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:800}
+.result-name{font-size:clamp(1.35rem,4vw,2rem);font-weight:850;margin-top:8px;overflow-wrap:anywhere}.result-meta{color:var(--muted);margin-top:7px;font-size:.9rem}.status{min-height:1.4em;color:#a13b24;font-size:.9rem}
+.panel{margin:18px 0;padding:18px;border:1px solid var(--line);border-radius:16px;background:#fbfcff}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:6px;margin:10px 0}.field input[type=number],.field select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font:inherit;background:white}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}.voice-choice{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px;margin:5px 5px 5px 0}
+.timer-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.timer-actions button{margin-top:12px}
+[hidden]{display:none!important}
+@media(max-width:520px){body{display:block;padding:10px}.gups{grid-template-columns:repeat(2,1fr)}.timer-actions,.grid2{grid-template-columns:1fr}main{padding:20px}}
 </style>
 </head>
 <body><main>
 <div class="eyebrow">Taekwon-Do · Harjoittelu</div>
-<h1>Tekniikka-arpoja</h1>
-<p class="intro">Valitse yksi tai useampi gup-vyöarvo ja arvo niihin kuuluva tekniikka harjoittelua varten.</p>
-<section>
+<h1>Harjoitteluarpoja</h1>
+<p class="intro">Arvo tekniikoita ja liikesarjoja, harjoittele ääneen laskien ja lisää harjoitteisiin satunnaisia lisämääreitä.</p>
+<nav class="tabs" aria-label="Arvonnan sivut">
+<button class="tab active" id="techTab" type="button">Tekniikka-arvonta</button>
+<button class="tab" id="patternTab" type="button">Liikesarja-arvonta</button>
+</nav>
+
+<section id="techPage">
 <h2>Valitse gup-arvot</h2><div class="gups" id="gupChoices"></div>
-<div class="controls">
-<p class="hint">Napauta vyöarvoja valitaksesi yhden tai useamman. Valitut vyöarvot näkyvät sinisinä.</p>
-<div style="display:grid;gap:10px">
-<label class="toggle"><input id="includeLower" type="checkbox"> Sisällytä myös alemmat gupit</label>
-<label class="toggle"><input id="includeCross" type="checkbox"> Arvo tekniikat ristiin</label>
-</div>
+<div class="controls"><p class="hint">Valitse yksi tai useampi vyöarvo. Sinisellä näkyvät valitut vyöarvot.</p>
+<div><label class="toggle"><input id="includeLower" type="checkbox"> Sisällytä myös alemmat gupit</label>
+<label class="toggle"><input id="includeCross" type="checkbox"> Arvo tekniikat ristiin</label></div></div>
+
+<section class="panel">
+<h2>Satunnaiset lisämääreet</h2>
+<p class="muted">Valitut määreet lisätään arvotun tekniikan yhteyteen. Voit valita useita.</p>
+<div class="chips" id="modifierChoices">
+<label class="toggle"><input type="checkbox" value="Hyppy"> Hyppy</label>
+<label class="toggle"><input type="checkbox" value="Liuku"> Liuku</label>
+<label class="toggle"><input type="checkbox" value="Askelluksella"> Askelluksella</label>
+<label class="toggle"><input type="checkbox" value="Peruuttaen"> Peruuttaen</label>
+<label class="toggle"><input type="checkbox" value="Eteenpäin liikkuen"> Eteenpäin liikkuen</label>
+<label class="toggle"><input type="checkbox" value="Kiertäen"> Kiertäen</label>
+<label class="toggle"><input type="checkbox" value="Paikallaan"> Paikallaan</label>
+<label class="toggle"><input type="checkbox" value="Nopeasti"> Nopeasti</label>
 </div>
 </section>
-<section class="timer-panel">
-<div class="timer-row"><h2>Harjoittelun asetukset</h2><label><input id="timerEnabled" type="checkbox"> Ajastin käyttöön</label></div>
-<label style="display:block;margin-top:12px"><input id="voiceEnabled" type="checkbox" checked> <span id="voiceLabel">Ääni päällä</span></label>
-<div style="margin-top:10px">
-<label class="voice-choice"><input type="radio" name="voiceMode" value="robot" checked> Suomi (robottiääni)</label>
-<label class="voice-choice"><input type="radio" name="voiceMode" value="korean"> Korea (한국어)</label>
+
+<section class="panel">
+<h2>Ääneen laskeminen ja käännökset</h2>
+<label class="toggle"><input id="countEnabled" type="checkbox"> Laske tekniikat ääneen</label>
+<div class="grid2">
+<label class="field">Vaihda tekniikka joka N komennon jälkeen
+<input id="changeEvery" type="number" min="1" max="100" value="8"></label>
+<label class="field">Käännös joka N komennon välein
+<input id="turnEvery" type="number" min="0" max="100" value="4"></label>
+<label class="field">Komentojen väli (sekuntia)
+<input id="commandDelay" type="number" min="0.5" max="30" step="0.5" value="2"></label>
+<label class="field">Tekniikan nimen toistot
+<input id="nameRepeats" type="number" min="1" max="5" value="2"></label>
 </div>
+<p class="muted">Laskenta käyttää komentoja hana, dol, set, net, dasot, yosot, ilgop, yodol, ahop ja yol. Käännöskomento on “tira tora”. Aseta käännösväliksi 0, jos et halua käännöksiä.</p>
+<div class="timer-actions"><button id="startCount">Aloita laskentaharjoitus</button><button id="stopCount" class="secondary" disabled>Pysäytä laskenta</button></div>
+<p id="countStatus" class="muted" aria-live="polite">Laskenta ei ole käynnissä.</p>
+</section>
+
+<section class="panel">
+<div class="grid2">
+<label class="toggle"><input id="voiceEnabled" type="checkbox" checked> Ääni päällä</label>
+<div><label class="voice-choice"><input type="radio" name="voiceMode" value="robot" checked> Suomi</label>
+<label class="voice-choice"><input type="radio" name="voiceMode" value="korean"> Korea</label></div>
+</div>
+<label class="toggle"><input id="timerEnabled" type="checkbox"> Tavallinen intervalliajastin käyttöön</label>
 <div id="timerSettings" hidden>
-<div class="timer-row" style="margin-top:16px"><strong>Uusi tekniikka joka</strong><span id="intervalValue">30 s</span></div>
-<input id="intervalSlider" type="range" min="30" max="120" step="5" value="30" style="width:100%">
-<div class="muted">30 sekuntia – 2 minuuttia</div>
-<div class="timer-actions"><button id="startTimerButton">Käynnistä harjoittelu</button><button id="stopTimerButton" class="secondary" disabled>Pysäytä</button></div>
+<div class="field">Uusi tekniikka joka <strong id="intervalValue">30 s</strong>
+<input id="intervalSlider" type="range" min="30" max="120" step="5" value="30"></div>
+<div class="timer-actions"><button id="startTimerButton">Käynnistä intervalliharjoittelu</button><button id="stopTimerButton" class="secondary" disabled>Pysäytä</button></div>
 <p id="countdown" class="muted">Ajastin ei ole käynnissä.</p>
 </div>
 </section>
 <button id="drawButton">Arvo tekniikka</button>
-<div class="result" aria-live="polite"><div class="result-label">Arvottu tekniikka</div><div id="techniqueHangul" lang="ko"></div><div id="technique">Valitse gup ja arvo tekniikka</div><div id="resultMeta"></div></div>
-<p id="status" class="status" role="status"></p>
-<footer class="muted">Ajastin ja puhe ovat valinnaisia. Voit arpoa tekniikoita myös käsin ilman ajastinta.</footer>
+<div class="result" aria-live="polite"><div class="result-label">Arvottu tekniikka</div><div id="technique" class="result-name">Valitse gup ja arvo tekniikka</div><div id="resultMeta" class="result-meta"></div></div>
+<p id="techStatus" class="status" role="status"></p>
+</section>
+
+<section id="patternPage" hidden>
+<h2>Valitse liikesarjojen vyöarvot</h2>
+<div class="gups" id="patternGupChoices"></div>
+<div class="controls"><p class="hint">Liikesarjat arvotaan valittujen vyöarvojen vaatimuksista.</p>
+<label class="toggle"><input id="patternIncludeLower" type="checkbox"> Sisällytä myös alemmat gupit</label></div>
+<div class="panel">
+<h2>Liikesarjan ääntämisasetukset</h2>
+<label class="toggle"><input id="patternVoice" type="checkbox" checked> Sano liikesarjan nimi ääneen</label>
+<label class="voice-choice"><input type="radio" name="patternVoiceMode" value="robot" checked> Suomi</label>
+<label class="voice-choice"><input type="radio" name="patternVoiceMode" value="korean"> Korea</label>
+</div>
+<button id="drawPattern">Arvo liikesarja</button>
+<div class="result" aria-live="polite"><div class="result-label">Arvottu liikesarja</div><div id="patternName" class="result-name">Valitse gup ja arvo liikesarja</div><div id="patternMeta" class="result-meta"></div></div>
+<p id="patternStatus" class="status" role="status"></p>
+</section>
+<footer class="muted">Arvonnat sekoittavat vaihtoehdot uudelleen vasta, kun valitun joukon kaikki vaihtoehdot on käyty läpi. Puhe toimii laitteen puheäänillä.</footer>
 </main>
 <script>
 const GUPS=["10","9","8","7","6","5","4","3","2","1"];
@@ -66,28 +125,40 @@ const DATA={
 "2":{"Käsitekniikat":["Annun so kaunde sonbadak miro makgi","Niunja so ollyo jirugi","Soo jik so sonkal naeryo taerigi","Niunja so yop palkup tulgi","Moa so an palmok nopunde makgi"],"Jalkatekniikat":["Bituro chagi","Bandal chagi","Golcho chagi","Sewo chagi","Noollo chagi","Twimyo bandae dollyo chagi"]},
 "1":{"Käsitekniikat":["Gonnun so nopunde sonkal ap taerigi","Gonnun so nopunde sonkal dung ap taerigi","Annun so bakat palmok ap makgi","Niunja so kaunde kyocha sonkal momchau makgi","Gonnun so sang sonbadak ollyo makgi"],"Potkutekniikat":["Twimyo tora yopcha jirugi"]}
 };
-const choices=document.getElementById("gupChoices");
-GUPS.forEach(g=>{const w=document.createElement("div");w.className="gup-option";const i=document.createElement("input");i.type="checkbox";i.name="gup";i.value=g;i.id="gup-"+g;const l=document.createElement("label");l.htmlFor=i.id;l.textContent=g+". gup";w.append(i,l);choices.append(w);});
-const techniqueEl=document.getElementById("technique"),hangulEl=document.getElementById("techniqueHangul"),metaEl=document.getElementById("resultMeta"),statusEl=document.getElementById("status");
-function eligibleGups(){const s=[...document.querySelectorAll('input[name="gup"]:checked')].map(x=>x.value);if(!s.length)return[];return document.getElementById("includeLower").checked?GUPS.filter(g=>s.some(n=>Number(g)>=Number(n))):s;}
-function say(name){if(!document.getElementById("voiceEnabled").checked||!("speechSynthesis"in window))return;const mode=document.querySelector('input[name="voiceMode"]:checked')?.value||"robot";const u=new SpeechSynthesisUtterance(name);u.lang=mode==="korean"?"ko-KR":"fi-FI";u.rate=.88;window.speechSynthesis.cancel();window.speechSynthesis.speak(u);}
-function show(name,meta,announce=true){hangulEl.textContent="";techniqueEl.textContent=name;metaEl.textContent=meta;if(announce)say(name);}
-function drawTechnique({announce=true}={}){statusEl.textContent="";const gs=eligibleGups();if(!gs.length){techniqueEl.textContent="Valitse ensin vähintään yksi gup";metaEl.textContent="";statusEl.textContent="Napauta yllä vähintään yhtä vyöarvoa.";return false;}const pool=gs.flatMap(g=>Object.entries(DATA[g]||{}).flatMap(([cat,names])=>names.map(name=>({name,g,cat}))));if(!pool.length)return false;const x=pool[Math.floor(Math.random()*pool.length)];show(x.name,`${x.g}. gup · ${x.cat}`,announce);return true;}
-function drawCrossTechnique({announce=true}={}){statusEl.textContent="";const gs=eligibleGups();if(!gs.length){techniqueEl.textContent="Valitse ensin vähintään yksi gup";metaEl.textContent="";statusEl.textContent="Valitse vähintään yksi vyöarvo.";return false;}
-const stanceNames=["Gonnun so","Niunja so","Annun so","Moa so","Gojung so","Kyocha so","Dwitbal so","Nachuo so","Soo jik so"],heights=["najunde","kaunde","nopunde"],stances=new Set(),parts=new Map();
-gs.forEach(g=>(DATA[g]?.["Käsitekniikat"]||[]).forEach(full=>{const stance=stanceNames.find(s=>full.toLowerCase().startsWith(s.toLowerCase()+" "));if(!stance)return;let rest=full.slice(stance.length).trim();stances.add(stance);const height=heights.find(h=>rest.toLowerCase().startsWith(h+" "))||null;if(height)rest=rest.slice(height.length).trim();if(!rest)return;const key=(height||"")+"|"+rest;if(!parts.has(key))parts.set(key,{height,rest,source:new Set()});parts.get(key).source.add(g);}));
-const ss=[...stances],pp=[...parts.values()];if(!ss.length||!pp.length){techniqueEl.textContent="Ristiinarvontaan ei löytynyt tekniikoita";metaEl.textContent="";statusEl.textContent="Valituista vyöarvoista ei löytynyt tunnistettavia käsitetekniikoita.";return false;}
-const stance=ss[Math.floor(Math.random()*ss.length)],part=pp[Math.floor(Math.random()*pp.length)],result=[stance,part.height,part.rest].filter(Boolean).join(" "),src=[...part.source].sort((a,b)=>Number(a)-Number(b));show(result,`Ristiinarvonta · käsitetekniikan osa valitusta ${src.join(", ")}. gupista`,announce);return true;}
-function drawSelected(){return document.getElementById("includeCross").checked?drawCrossTechnique():drawTechnique();}
-document.getElementById("drawButton").addEventListener("click",drawSelected);
-const timerEnabled=document.getElementById("timerEnabled"),timerSettings=document.getElementById("timerSettings"),slider=document.getElementById("intervalSlider"),intervalValue=document.getElementById("intervalValue"),start=document.getElementById("startTimerButton"),stop=document.getElementById("stopTimerButton"),countdown=document.getElementById("countdown");
-let intervalId=null,countdownId=null,nextAt=0,running=false;
-function stopPractice(){running=false;if(intervalId)clearInterval(intervalId);if(countdownId)clearInterval(countdownId);intervalId=countdownId=null;start.disabled=false;stop.disabled=true;countdown.textContent="Harjoittelu pysäytetty.";if("speechSynthesis"in window)speechSynthesis.cancel();}
-function tick(){if(running)countdown.textContent="Seuraava tekniikka "+Math.max(0,Math.ceil((nextAt-Date.now())/1000))+" s kuluttua";}
-function startPractice(){if(!timerEnabled.checked){statusEl.textContent="Laita ensin Ajastin käyttöön.";return;}if(!document.querySelector('input[name="gup"]:checked')){statusEl.textContent="Valitse ensin vähintään yksi gup.";return;}stopPractice();if(!drawSelected())return;running=true;start.disabled=true;stop.disabled=false;const ms=Number(slider.value)*1000;nextAt=Date.now()+ms;tick();intervalId=setInterval(()=>{if(!drawSelected()){stopPractice();return;}nextAt=Date.now()+ms;tick();},ms);countdownId=setInterval(tick,250);}
-timerEnabled.addEventListener("change",()=>{timerSettings.hidden=!timerEnabled.checked;if(!timerEnabled.checked)stopPractice();});
-slider.addEventListener("input",()=>{const n=Number(slider.value);intervalValue.textContent=n<60?n+" s":n===120?"2 min":Math.floor(n/60)+" min "+n%60+" s";});
-document.getElementById("voiceEnabled").addEventListener("change",e=>{document.getElementById("voiceLabel").textContent=e.target.checked?"Ääni päällä":"Ääni pois päältä";if(!e.target.checked&&"speechSynthesis"in window)speechSynthesis.cancel();});
-start.addEventListener("click",startPractice);stop.addEventListener("click",stopPractice);
+const PATTERNS={"10":"Chon-Ji","9":"Chon-Ji","8":"Dan-Gun","7":"Do-San","6":"Won-Hyo","5":"Yul-Gok","4":"Joong-Gun","3":"Toi-Gye","2":"Hwa-Rang","1":"Choong-Moo"};
+const $=id=>document.getElementById(id);
+function addGupChoices(target,name){GUPS.forEach(g=>{const w=document.createElement("div");w.className="gup-option";const i=document.createElement("input");i.type="checkbox";i.name=name;i.value=g;i.id=name+"-"+g;const l=document.createElement("label");l.htmlFor=i.id;l.textContent=g+". gup";w.append(i,l);target.append(w);});}
+addGupChoices($("gupChoices"),"gup");addGupChoices($("patternGupChoices"),"patternGup");
+$("techTab").onclick=()=>switchPage("tech");$("patternTab").onclick=()=>switchPage("pattern");
+function switchPage(which){const tech=which==="tech";$("techPage").hidden=!tech;$("patternPage").hidden=tech;$("techTab").classList.toggle("active",tech);$("patternTab").classList.toggle("active",!tech);if(!tech)stopCount();}
+function selected(name,includeId){const chosen=[...document.querySelectorAll(`input[name="${name}"]:checked`)].map(x=>x.value);if(!chosen.length)return[];return $(includeId).checked?GUPS.filter(g=>chosen.some(n=>Number(g)>=Number(n))):chosen;}
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+let techniqueBag=[],techniqueKey="",patternBag=[],patternKey="";
+function bagDraw(items,key,type){let bag=type==="tech"?techniqueBag:patternBag;let old=type==="tech"?techniqueKey:patternKey;if(key!==old||!bag.length){bag=shuffle(items);if(type==="tech"){techniqueBag=bag;techniqueKey=key;}else{patternBag=bag;patternKey=key;}}const item=bag.pop();if(type==="tech")techniqueBag=bag;else patternBag=bag;return item;}
+function voice(name,mode="robot"){if(!$("voiceEnabled").checked||!("speechSynthesis"in window))return;const u=new SpeechSynthesisUtterance(name);u.lang=mode==="korean"?"ko-KR":"fi-FI";u.rate=.88;speechSynthesis.speak(u);}
+function sayPattern(name){if(!$("patternVoice").checked||!("speechSynthesis"in window))return;const mode=document.querySelector('input[name="patternVoiceMode"]:checked')?.value||"robot";const u=new SpeechSynthesisUtterance(name);u.lang=mode==="korean"?"ko-KR":"fi-FI";u.rate=.88;speechSynthesis.cancel();speechSynthesis.speak(u);}
+function techniquePool(gs){return gs.flatMap(g=>Object.entries(DATA[g]||{}).flatMap(([cat,names])=>names.map(name=>({name,g,cat}))));}
+function crossPool(gs){const stanceNames=["Gonnun so","Niunja so","Annun so","Moa so","Gojung so","Kyocha so","Dwitbal so","Nachuo so","Soo jik so"],heights=["najunde","kaunde","nopunde"],stances=new Set(),parts=new Map();gs.forEach(g=>(DATA[g]?.["Käsitekniikat"]||[]).forEach(full=>{const stance=stanceNames.find(s=>full.toLowerCase().startsWith(s.toLowerCase()+" "));if(!stance)return;let rest=full.slice(stance.length).trim();stances.add(stance);const height=heights.find(h=>rest.toLowerCase().startsWith(h+" "))||null;if(height)rest=rest.slice(height.length).trim();if(!rest)return;const key=(height||"")+"|"+rest;if(!parts.has(key))parts.set(key,{height,rest,source:new Set()});parts.get(key).source.add(g);}));return [...stances].flatMap(s=>[...parts.values()].map(p=>({name:[s,p.height,p.rest].filter(Boolean).join(" "),g:[...p.source].join(","),cat:"Ristiinarvonta"})));}
+function drawTechnique(announce=true){$("techStatus").textContent="";const gs=selected("gup","includeLower");if(!gs.length){$("technique").textContent="Valitse ensin vähintään yksi gup";$("resultMeta").textContent="";$("techStatus").textContent="Napauta yllä vähintään yhtä vyöarvoa.";return null;}const cross=$("includeCross").checked;const pool=cross?crossPool(gs):techniquePool(gs);if(!pool.length){$("techStatus").textContent="Valituista vyöarvoista ei löytynyt arvottavia tekniikoita.";return null;}
+const key=(cross?"cross":"normal")+gs.join(",")+JSON.stringify(pool.map(x=>x.name));const x=bagDraw(pool,key,"tech");const mods=[...document.querySelectorAll('#modifierChoices input:checked')].map(i=>i.value);const mod=mods.length?mods[Math.floor(Math.random()*mods.length)]:null;const shown=mod?mod+" · "+x.name:x.name;$("technique").textContent=shown;$("resultMeta").textContent=`${x.g}. gup · ${x.cat}${mod?" · lisämääre: "+mod:""}`;if(announce){if("speechSynthesis"in window)speechSynthesis.cancel();const repeats=Math.max(1,Math.min(5,Number($("nameRepeats").value)||2));for(let i=0;i<repeats;i++)voice(shown);}return x;}
+$("drawButton").onclick=()=>drawTechnique();
+$("voiceEnabled").onchange=()=>{if(!$("voiceEnabled").checked&&"speechSynthesis"in window)speechSynthesis.cancel();};
+let countTimer=null,countRunning=false,countNumber=0,techniqueCommands=0;
+const countWords=["hana","dol","set","net","dasot","yosot","ilgop","yodol","ahop","yol"];
+function speakSequence(word){if(!("speechSynthesis"in window)||!$("voiceEnabled").checked)return;const mode=document.querySelector('input[name="voiceMode"]:checked')?.value||"robot";const u=new SpeechSynthesisUtterance(word);u.lang=mode==="korean"?"ko-KR":"fi-FI";u.rate=.88;speechSynthesis.speak(u);}
+function wait(ms){return new Promise(resolve=>{countTimer=setTimeout(resolve,ms);});}
+async function runCounting(){const delay=Math.max(.5,Math.min(30,Number($("commandDelay").value)||2))*1000;const changeEvery=Math.max(1,Number($("changeEvery").value)||8);const turnEvery=Math.max(0,Number($("turnEvery").value)||0);let current=drawTechnique(false);if(!current){stopCount();return;}async function nameCall(){if("speechSynthesis"in window)speechSynthesis.cancel();const repeats=Math.max(1,Math.min(5,Number($("nameRepeats").value)||2));for(let i=0;i<repeats&&countRunning;i++){speakSequence(current.name);await wait(delay);}}
+await nameCall();while(countRunning){countNumber++;techniqueCommands++;speakSequence(countWords[(countNumber-1)%countWords.length]);await wait(delay);if(turnEvery>0&&countNumber%turnEvery===0){speakSequence("tira tora");await wait(delay);}if(techniqueCommands>=changeEvery){techniqueCommands=0;current=drawTechnique(false);if(!current){stopCount();return;}await nameCall();}$("countStatus").textContent=`Laskettu ${countNumber} komentoa · seuraava tekniikka ${changeEvery-techniqueCommands} komennon kuluttua`;}}
+$("startCount").onclick=()=>{if(countRunning)return;if(!selected("gup","includeLower").length){$("techStatus").textContent="Valitse ensin vähintään yksi gup.";return;}countRunning=true;$("startCount").disabled=true;$("stopCount").disabled=false;$("countStatus").textContent="Laskenta käynnissä…";runCounting();};
+function stopCount(){countRunning=false;if(countTimer)clearTimeout(countTimer);countTimer=null;$("startCount").disabled=false;$("stopCount").disabled=true;$("countStatus").textContent="Laskenta pysäytetty.";if("speechSynthesis"in window)speechSynthesis.cancel();}
+$("stopCount").onclick=stopCount;
+let intervalId=null,intervalCountdown=null,nextAt=0;
+function stopInterval(){clearInterval(intervalId);clearInterval(intervalCountdown);intervalId=intervalCountdown=null;$("startTimerButton").disabled=false;$("stopTimerButton").disabled=true;$("countdown").textContent="Ajastin pysäytetty.";}
+$("timerEnabled").onchange=()=>{$("timerSettings").hidden=!$("timerEnabled").checked;if(!$("timerEnabled").checked)stopInterval();};
+$("intervalSlider").oninput=()=>{const n=Number($("intervalSlider").value);$("intervalValue").textContent=n<60?n+" s":n===120?"2 min":Math.floor(n/60)+" min "+n%60+" s";};
+$("startTimerButton").onclick=()=>{if(!selected("gup","includeLower").length){$("techStatus").textContent="Valitse ensin vähintään yksi gup.";return;}stopInterval();if(!drawTechnique())return;const ms=Number($("intervalSlider").value)*1000;$("startTimerButton").disabled=true;$("stopTimerButton").disabled=false;nextAt=Date.now()+ms;const tick=()=>$("countdown").textContent="Seuraava tekniikka "+Math.max(0,Math.ceil((nextAt-Date.now())/1000))+" s kuluttua";tick();intervalCountdown=setInterval(tick,250);intervalId=setInterval(()=>{if(!drawTechnique())stopInterval();nextAt=Date.now()+ms;tick();},ms);};
+$("stopTimerButton").onclick=stopInterval;
+function drawPattern(){const gs=selected("patternGup","patternIncludeLower");$("patternStatus").textContent="";if(!gs.length){$("patternName").textContent="Valitse ensin vähintään yksi gup";$("patternMeta").textContent="";$("patternStatus").textContent="Valitse vähintään yksi vyöarvo.";return;}const items=gs.filter(g=>PATTERNS[g]).map(g=>({g,name:PATTERNS[g]}));if(!items.length)return;const key=gs.join(",")+JSON.stringify(items);const x=bagDraw(items,key,"pattern");$("patternName").textContent=x.name;$("patternMeta").textContent=`${x.g}. gup`;sayPattern(x.name);}
+$("drawPattern").onclick=drawPattern;
 </script>
 </body></html>
