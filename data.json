@@ -1,0 +1,760 @@
+{
+  "version": 1,
+  "gups": {
+    "10": {
+      "techniques": [
+        {
+          "id": "10-001",
+          "name": "Gonnun so palmok najunde makgi",
+          "category": "Käsitekniikat"
+        },
+        {
+          "id": "10-002",
+          "name": "Gonnun so sonkal najunde bakuro makgi",
+          "category": "Käsitekniikat"
+        },
+        {
+          "id": "10-003",
+          "name": "Gonnun so kaunde an palmok makgi",
+          "category": "Käsitekniikat"
+        },
+        {
+          "id": "10-004",
+          "name": "Niunja so kaunde an palmok makgi",
+          "category": "Käsitekniikat"
+        },
+        {
+          "id": "10-005",
+          "name": "Gonnun so kaunde bakat palmok makgi",
+          "category": "Käsitekniikat"
+        },
+        {
+          "id": "10-006",
+          "name": "Gonnun so kaunde baro jirugi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Gonnun so",
+            "height": "kaunde",
+            "action": "baro jirugi"
+          }
+        },
+        {
+          "id": "10-007",
+          "name": "Gonnun so kaunde bandae jirugi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Gonnun so",
+            "height": "kaunde",
+            "action": "bandae jirugi"
+          }
+        },
+        {
+          "id": "10-008",
+          "name": "Apcha olligi",
+          "category": "Jalkatekniikat"
+        },
+        {
+          "id": "10-009",
+          "name": "Apcha busigi",
+          "category": "Jalkatekniikat"
+        }
+      ],
+      "pattern": "Chon-Ji"
+    },
+    "9": {
+      "techniques": [
+        {
+          "id": "9-001",
+          "name": "Niunja so kaunde baro jirugi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Niunja so",
+            "height": "kaunde",
+            "action": "baro jirugi"
+          }
+        },
+        {
+          "id": "9-002",
+          "name": "Niunja so kaunde bandae jirugi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Niunja so",
+            "height": "kaunde",
+            "action": "bandae jirugi"
+          }
+        },
+        {
+          "id": "9-003",
+          "name": "Gonnun so kaunde sonkal makgi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Gonnun so",
+            "height": "kaunde",
+            "action": "sonkal makgi"
+          }
+        }
+      ],
+      "pattern": "Chon-Ji"
+    },
+    "8": {
+      "techniques": [
+        {
+          "id": "8-001",
+          "name": "Niunja so kaunde palmok daebi makgi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Niunja so",
+            "height": "kaunde",
+            "action": "palmok daebi makgi"
+          }
+        },
+        {
+          "id": "8-002",
+          "name": "Niunja so kaunde sonkal daebi makgi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Niunja so",
+            "height": "kaunde",
+            "action": "sonkal daebi makgi"
+          }
+        },
+        {
+          "id": "8-003",
+          "name": "Gonnun so nopunde baro jirugi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Gonnun so",
+            "height": "nopunde",
+            "action": "baro jirugi"
+          }
+        },
+        {
+          "id": "8-004",
+          "name": "Niunja so sang palmok makgi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Niunja so",
+            "height": null,
+            "action": "sang palmok makgi"
+          }
+        },
+        {
+          "id": "8-005",
+          "name": "Gonnun so nopunde chookyo makgi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Gonnun so",
+            "height": "nopunde",
+            "action": "chookyo makgi"
+          }
+        },
+        {
+          "id": "8-006",
+          "name": "Niunja so kaunde sonkal bakuro taerigi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Niunja so",
+            "height": "kaunde",
+            "action": "sonkal bakuro taerigi"
+          }
+        },
+        {
+          "id": "8-007",
+          "name": "Niunja so kaunde yop joomuk bakuro taerigi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Niunja so",
+            "height": "kaunde",
+            "action": "yop joomuk bakuro taerigi"
+          }
+        },
+        {
+          "id": "8-008",
+          "name": "Annun so kaunde baro jirugi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Annun so",
+            "height": "kaunde",
+            "action": "baro jirugi"
+          }
+        },
+        {
+          "id": "8-009",
+          "name": "Yop apcha busigi",
+          "category": "Jalkatekniikat"
+        },
+        {
+          "id": "8-010",
+          "name": "Dollyo chagi",
+          "category": "Jalkatekniikat"
+        },
+        {
+          "id": "8-011",
+          "name": "Yop dollyo chagi",
+          "category": "Jalkatekniikat"
+        },
+        {
+          "id": "8-012",
+          "name": "Yopcha jirugi",
+          "category": "Jalkatekniikat"
+        },
+        {
+          "id": "8-013",
+          "name": "Naeryo chagi",
+          "category": "Jalkatekniikat"
+        },
+        {
+          "id": "8-014",
+          "name": "Yopcha olligi",
+          "category": "Jalkatekniikat"
+        },
+        {
+          "id": "8-015",
+          "name": "Twimyo apcha busigi",
+          "category": "Jalkatekniikat"
+        }
+      ],
+      "pattern": "Dan-Gun"
+    },
+    "7": {
+      "techniques": [
+        {
+          "id": "7-001",
+          "name": "Gonnun so nopunde bakat palmok makgi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Gonnun so",
+            "height": "nopunde",
+            "action": "bakat palmok makgi"
+          }
+        },
+        {
+          "id": "7-002",
+          "name": "Gonnun so kaunde sun sonkut tulgi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Gonnun so",
+            "height": "kaunde",
+            "action": "sun sonkut tulgi"
+          }
+        },
+        {
+          "id": "7-003",
+          "name": "Gonnun so nopunde dung joomuk yop taerigi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Gonnun so",
+            "height": "nopunde",
+            "action": "dung joomuk yop taerigi"
+          }
+        },
+        {
+          "id": "7-004",
+          "name": "Gonnun so nopunde bakat palmok hechyo makgi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Gonnun so",
+            "height": "nopunde",
+            "action": "bakat palmok hechyo makgi"
+          }
+        },
+        {
+          "id": "7-005",
+          "name": "Gonnun so kyocha joomuk najunde noollo makgi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Gonnun so",
+            "height": "najunde",
+            "action": "kyocha joomuk noollo makgi"
+          }
+        },
+        {
+          "id": "7-006",
+          "name": "Twimyo dollyo chagi",
+          "category": "Potkutekniikat"
+        },
+        {
+          "id": "7-007",
+          "name": "Twimyo yopcha jirugi",
+          "category": "Potkutekniikat"
+        }
+      ],
+      "pattern": "Do-San"
+    },
+    "6": {
+      "techniques": [
+        {
+          "id": "6-001",
+          "name": "Niunja so nopunde sonkal anuro taerigi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Niunja so",
+            "height": "nopunde",
+            "action": "sonkal anuro taerigi"
+          }
+        },
+        {
+          "id": "6-002",
+          "name": "Gojung so kaunde baro jirugi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Gojung so",
+            "height": "kaunde",
+            "action": "baro jirugi"
+          }
+        },
+        {
+          "id": "6-003",
+          "name": "Gonnun so kaunde an palmok dollimyo makgi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Gonnun so",
+            "height": "kaunde",
+            "action": "an palmok dollimyo makgi"
+          }
+        },
+        {
+          "id": "6-004",
+          "name": "Dwitcha jirugi",
+          "category": "Jalkatekniikat"
+        },
+        {
+          "id": "6-005",
+          "name": "Tora yopcha jirugi",
+          "category": "Jalkatekniikat"
+        }
+      ],
+      "pattern": "Won-Hyo"
+    },
+    "5": {
+      "techniques": [
+        {
+          "id": "5-001",
+          "name": "Gonnun so kaunde sonbadak golcho makgi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Gonnun so",
+            "height": "kaunde",
+            "action": "sonbadak golcho makgi"
+          }
+        },
+        {
+          "id": "5-002",
+          "name": "Gonnun so kaunde ap palkup taerigi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Gonnun so",
+            "height": "kaunde",
+            "action": "ap palkup taerigi"
+          }
+        },
+        {
+          "id": "5-003",
+          "name": "Kyocha so nopunde dung joomuk yop taerigi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Kyocha so",
+            "height": "nopunde",
+            "action": "dung joomuk yop taerigi"
+          }
+        },
+        {
+          "id": "5-004",
+          "name": "Gonnun so nopunde doo palmok makgi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Gonnun so",
+            "height": "nopunde",
+            "action": "doo palmok makgi"
+          }
+        },
+        {
+          "id": "5-005",
+          "name": "Goro chagi",
+          "category": "Jalkatekniikat"
+        }
+      ],
+      "pattern": "Yul-Gok"
+    },
+    "4": {
+      "techniques": [
+        {
+          "id": "4-001",
+          "name": "Niunja so kaunde dung sonkal bakuro makgi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Niunja so",
+            "height": "kaunde",
+            "action": "dung sonkal bakuro makgi"
+          }
+        },
+        {
+          "id": "4-002",
+          "name": "Dwitbal so sonbadak ollyo makgi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Dwitbal so",
+            "height": null,
+            "action": "sonbadak ollyo makgi"
+          }
+        },
+        {
+          "id": "4-003",
+          "name": "Gonnun so nopunde wi palkup taerigi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Gonnun so",
+            "height": "nopunde",
+            "action": "wi palkup taerigi"
+          }
+        },
+        {
+          "id": "4-004",
+          "name": "Gonnun so nopunde sang joomuk sewo jirugi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Gonnun so",
+            "height": "nopunde",
+            "action": "sang joomuk sewo jirugi"
+          }
+        },
+        {
+          "id": "4-005",
+          "name": "Gonnun so najunde dwijibo joomuk jirugi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Gonnun so",
+            "height": "najunde",
+            "action": "dwijibo joomuk jirugi"
+          }
+        },
+        {
+          "id": "4-006",
+          "name": "Gonnun so nopunde kyocha joomuk chookyo makgi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Gonnun so",
+            "height": "nopunde",
+            "action": "kyocha joomuk chookyo makgi"
+          }
+        },
+        {
+          "id": "4-007",
+          "name": "Nachuo so najunde sonbadak noollo makgi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Nachuo so",
+            "height": "najunde",
+            "action": "sonbadak noollo makgi"
+          }
+        },
+        {
+          "id": "4-008",
+          "name": "Moa so kaunde giokja jirugi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Moa so",
+            "height": "kaunde",
+            "action": "giokja jirugi"
+          }
+        },
+        {
+          "id": "4-009",
+          "name": "Gojung so digutja makgi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Gojung so",
+            "height": null,
+            "action": "digutja makgi"
+          }
+        },
+        {
+          "id": "4-010",
+          "name": "Bandae dollyo chagi",
+          "category": "Jalkatekniikat"
+        },
+        {
+          "id": "4-011",
+          "name": "Aiemmin opetellut potkut nopunde-korkeuteen",
+          "category": "Jalkatekniikat"
+        },
+        {
+          "id": "4-012",
+          "name": "Twimyo dwitchagi",
+          "category": "Jalkatekniikat"
+        },
+        {
+          "id": "4-013",
+          "name": "Twimyo naeryo chagi",
+          "category": "Jalkatekniikat"
+        }
+      ],
+      "pattern": "Joong-Gun"
+    },
+    "3": {
+      "techniques": [
+        {
+          "id": "3-001",
+          "name": "Gonnun so najunde dwijibo sonkut tulgi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Gonnun so",
+            "height": "najunde",
+            "action": "dwijibo sonkut tulgi"
+          }
+        },
+        {
+          "id": "3-002",
+          "name": "Moa so dung joomuk yopdwi taerigi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Moa so",
+            "height": null,
+            "action": "dung joomuk yopdwi taerigi"
+          }
+        },
+        {
+          "id": "3-003",
+          "name": "Moa so sang yop palkup tulgi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Moa so",
+            "height": null,
+            "action": "sang yop palkup tulgi"
+          }
+        },
+        {
+          "id": "3-004",
+          "name": "Annun so bakat palmok san makgi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Annun so",
+            "height": null,
+            "action": "bakat palmok san makgi"
+          }
+        },
+        {
+          "id": "3-005",
+          "name": "Gonnun so morijapgi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Gonnun so",
+            "height": null,
+            "action": "morijapgi"
+          }
+        },
+        {
+          "id": "3-006",
+          "name": "Gonnun so nopunde opun sonkut tulgi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Gonnun so",
+            "height": "nopunde",
+            "action": "opun sonkut tulgi"
+          }
+        },
+        {
+          "id": "3-007",
+          "name": "Niunja so dung joomuk yopdwi taerigi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Niunja so",
+            "height": null,
+            "action": "dung joomuk yopdwi taerigi"
+          }
+        },
+        {
+          "id": "3-008",
+          "name": "Niunja so najunde doo palmok miro makgi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Niunja so",
+            "height": "najunde",
+            "action": "doo palmok miro makgi"
+          }
+        },
+        {
+          "id": "3-009",
+          "name": "Niunja so najunde palmok daebi makgi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Niunja so",
+            "height": "najunde",
+            "action": "palmok daebi makgi"
+          }
+        },
+        {
+          "id": "3-010",
+          "name": "Niunja so najunde sonkal daebi makgi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Niunja so",
+            "height": "najunde",
+            "action": "sonkal daebi makgi"
+          }
+        },
+        {
+          "id": "3-011",
+          "name": "Bandae dollyo goro chagi",
+          "category": "Jalkatekniikat"
+        },
+        {
+          "id": "3-012",
+          "name": "Moorup ollyo chagi",
+          "category": "Jalkatekniikat"
+        },
+        {
+          "id": "3-013",
+          "name": "Twimyo goro chagi",
+          "category": "Jalkatekniikat"
+        }
+      ],
+      "pattern": "Toi-Gye"
+    },
+    "2": {
+      "techniques": [
+        {
+          "id": "2-001",
+          "name": "Annun so kaunde sonbadak miro makgi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Annun so",
+            "height": "kaunde",
+            "action": "sonbadak miro makgi"
+          }
+        },
+        {
+          "id": "2-002",
+          "name": "Niunja so ollyo jirugi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Niunja so",
+            "height": null,
+            "action": "ollyo jirugi"
+          }
+        },
+        {
+          "id": "2-003",
+          "name": "Soo jik so sonkal naeryo taerigi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Soo jik so",
+            "height": null,
+            "action": "sonkal naeryo taerigi"
+          }
+        },
+        {
+          "id": "2-004",
+          "name": "Niunja so yop palkup tulgi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Niunja so",
+            "height": null,
+            "action": "yop palkup tulgi"
+          }
+        },
+        {
+          "id": "2-005",
+          "name": "Moa so an palmok nopunde makgi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Moa so",
+            "height": "nopunde",
+            "action": "an palmok makgi"
+          }
+        },
+        {
+          "id": "2-006",
+          "name": "Bituro chagi",
+          "category": "Jalkatekniikat"
+        },
+        {
+          "id": "2-007",
+          "name": "Bandal chagi",
+          "category": "Jalkatekniikat"
+        },
+        {
+          "id": "2-008",
+          "name": "Golcho chagi",
+          "category": "Jalkatekniikat"
+        },
+        {
+          "id": "2-009",
+          "name": "Sewo chagi",
+          "category": "Jalkatekniikat"
+        },
+        {
+          "id": "2-010",
+          "name": "Noollo chagi",
+          "category": "Jalkatekniikat"
+        },
+        {
+          "id": "2-011",
+          "name": "Twimyo bandae dollyo chagi",
+          "category": "Jalkatekniikat"
+        }
+      ],
+      "pattern": "Hwa-Rang"
+    },
+    "1": {
+      "techniques": [
+        {
+          "id": "1-001",
+          "name": "Gonnun so nopunde sonkal ap taerigi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Gonnun so",
+            "height": "nopunde",
+            "action": "sonkal ap taerigi"
+          }
+        },
+        {
+          "id": "1-002",
+          "name": "Gonnun so nopunde sonkal dung ap taerigi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Gonnun so",
+            "height": "nopunde",
+            "action": "sonkal dung ap taerigi"
+          }
+        },
+        {
+          "id": "1-003",
+          "name": "Annun so bakat palmok ap makgi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Annun so",
+            "height": null,
+            "action": "bakat palmok ap makgi"
+          }
+        },
+        {
+          "id": "1-004",
+          "name": "Niunja so kaunde kyocha sonkal momchau makgi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Niunja so",
+            "height": "kaunde",
+            "action": "kyocha sonkal momchau makgi"
+          }
+        },
+        {
+          "id": "1-005",
+          "name": "Gonnun so sang sonbadak ollyo makgi",
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Gonnun so",
+            "height": null,
+            "action": "sang sonbadak ollyo makgi"
+          }
+        },
+        {
+          "id": "1-006",
+          "name": "Twimyo tora yopcha jirugi",
+          "category": "Potkutekniikat"
+        }
+      ],
+      "pattern": "Choong-Moo"
+    }
+  }
+}
