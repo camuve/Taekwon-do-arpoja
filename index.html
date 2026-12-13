@@ -36,21 +36,23 @@ button{border:0;border-radius:13px;width:100%;min-height:54px;padding:14px 18px;
 <div class="controls"><p class="hint">Valitse yksi tai useampi vyöarvo. Sinisellä näkyvät valitut vyöarvot.</p>
 <div><label class="toggle"><input id="includeLower" type="checkbox"> Sisällytä myös alemmat gupit</label>
 <label class="toggle"><input id="includeCross" type="checkbox"> Arvo tekniikat ristiin</label></div></div>
-<section class="panel">
-<h2>Satunnaiset lisämääreet</h2><p class="muted">Valitut määreet lisätään arvotun tekniikan yhteyteen. Yksi määre arvotaan kerrallaan.</p>
-<div class="chips" id="modifierChoices">
-<label class="toggle"><input type="checkbox" value="Hyppy"> Hyppy</label><label class="toggle"><input type="checkbox" value="Liuku"> Liuku</label>
-<label class="toggle"><input type="checkbox" value="Askelluksella"> Askelluksella</label><label class="toggle"><input type="checkbox" value="Peruuttaen"> Peruuttaen</label>
-<label class="toggle"><input type="checkbox" value="Eteenpäin liikkuen"> Eteenpäin liikkuen</label><label class="toggle"><input type="checkbox" value="Kiertäen"> Kiertäen</label>
-<label class="toggle"><input type="checkbox" value="Paikallaan"> Paikallaan</label><label class="toggle"><input type="checkbox" value="Nopeasti"> Nopeasti</label>
-</div></section>
+<div class="grid2">
+<label class="field">Tekniikkakategoria
+<select id="categoryFilter"><option value="Kaikki">Kaikki tekniikat</option><option value="Käsitekniikat">Käsitekniikat</option><option value="Jalkatekniikat">Jalkatekniikat</option><option value="Potkutekniikat">Potkutekniikat</option></select></label>
+<label class="field">Lisämääreiden käyttö
+<select id="modifierMode"><option value="off">Ei lisämääreitä</option><option value="random">Arvo lisämääreitä mukaan</option></select></label>
+</div>
+<section class="panel"><h2>Arvottavat lisämääreet</h2>
+<p class="muted">Lisämääre lisätään tekniikan nimen korkeuden jälkeen. Vain valittuun tekniikkakategoriaan sopivat määreet arvotaan.</p>
+<div class="chips" id="modifierChoices"></div></section>
 <section class="panel">
 <h2>Ääneen laskeminen ja käännökset</h2>
 <div class="grid2">
 <label class="field">Vaihda tekniikka joka N komennon jälkeen<input id="changeEvery" type="number" min="1" max="100" value="8"></label>
 <label class="field">Käännös joka N komennon välein<input id="turnEvery" type="number" min="0" max="100" value="4"></label>
 <label class="field">Komentojen väli (sekuntia)<input id="commandDelay" type="number" min="0.5" max="30" step="0.5" value="2"></label>
-<label class="field">Tekniikan nimen toistot<input id="nameRepeats" type="number" min="1" max="5" value="2"></label>
+<label class="field">Tekniikan nimen toistot<input id="nameRepeats" type="number" min="1" max="5" value="1"></label>
+<label class="field">Harjoituksen kesto (minuuttia, 0 = ei aikarajaa)<input id="sessionMinutes" type="number" min="0" max="180" value="10"></label>
 </div>
 <p class="muted">Laskenta käyttää komentoja hana, dol, set, net, dasot, yosot, ilgop, yodol, ahop ja yol. Käännöskomento on “tira tora”. Aseta käännösväliksi 0, jos et halua käännöksiä.</p>
 <div class="timer-actions"><button id="startCount">Aloita laskentaharjoitus</button><button id="stopCount" class="secondary" disabled>Pysäytä laskenta</button></div>
@@ -78,14 +80,19 @@ button{border:0;border-radius:13px;width:100%;min-height:54px;padding:14px 18px;
 <div class="result" aria-live="polite"><div class="result-label">Arvottu liikesarja</div><div id="patternName" class="result-name">Valitse gup ja arvo liikesarja</div><div id="patternMeta" class="result-meta"></div></div>
 <p id="patternStatus" class="status" role="status"></p>
 </section>
-<footer class="muted">Arvonnat sekoittavat vaihtoehdot uudelleen vasta, kun valitun joukon kaikki vaihtoehdot on käyty läpi. Puhe toimii laitteen puheäänillä. Harjoittelutiedot ladataan data.json-tiedostosta.</footer>
+<footer class="muted">Arvonta käy kaikki valitun joukon yksilölliset tekniikat läpi ennen uutta kierrosta. Puhe toimii laitteen puheäänillä. Harjoittelutiedot ladataan data.json-tiedostosta.</footer>
 </main>
 <script>
 "use strict";
 const GUPS=["10","9","8","7","6","5","4","3","2","1"];
 const $=id=>document.getElementById(id);
 let DATA=null;
-const state={techBag:[],techKey:"",patternBag:[],patternKey:"",countRunning:false,countToken:0,intervalRunning:false,intervalToken:0,intervalTimeout:null};
+const state={
+  techBag:[],techKey:"",patternBag:[],patternKey:"",
+  countRunning:false,countToken:0,sessionTimeout:null,
+  intervalRunning:false,intervalToken:0,intervalTimeout:null,
+  currentTechnique:null
+};
 const COMMANDS=["hana","dol","set","net","dasot","yosot","ilgop","yodol","ahop","yol"];
 
 function addGupChoices(target,name){
@@ -103,14 +110,34 @@ async function loadData(){
     if(!response.ok)throw new Error("data.json ei löytynyt (HTTP "+response.status+").");
     const parsed=await response.json();
     if(!parsed||parsed.version!==1||!parsed.gups)throw new Error("JSON-tiedoston rakenne tai versio ei ole kelvollinen.");
-    for(const g of GUPS){if(!parsed.gups[g]||!Array.isArray(parsed.gups[g].techniques))throw new Error("Vyöarvon "+g+". gup tiedot puuttuvat tai ovat virheelliset.");}
-    DATA=parsed;$("dataStatus").textContent="Harjoittelutiedot ladattu."; $("dataStatus").classList.remove("loading");
+    for(const g of GUPS){
+      if(!parsed.gups[g]||!Array.isArray(parsed.gups[g].techniques))throw new Error("Vyöarvon "+g+". gup tiedot puuttuvat.");
+      const ids=new Set();
+      parsed.gups[g].techniques.forEach(t=>{
+        if(!t.id||!t.name||!t.category||ids.has(t.id))throw new Error("Virheellinen tai toistuva tekniikan ID vyöarvolla "+g+".");
+        ids.add(t.id);
+      });
+    }
+    DATA=parsed;
+    renderModifiers();
+    $("dataStatus").textContent="Harjoittelutiedot ladattu.";
+    $("dataStatus").classList.remove("loading");
     $("techPage").hidden=false;
     return true;
   }catch(error){
     $("dataStatus").textContent="Tietojen lataus epäonnistui: "+error.message+" Avaa sivu paikallisen verkkopalvelimen kautta ja varmista, että data.json on HTML-tiedoston vieressä.";
     $("dataStatus").classList.remove("loading");return false;
   }
+}
+function renderModifiers(){
+  $("modifierChoices").replaceChildren();
+  (DATA.modifiers||[]).forEach(mod=>{
+    if(!mod.enabled)return;
+    const label=document.createElement("label");label.className="toggle";
+    const input=document.createElement("input");input.type="checkbox";input.value=mod.id;input.checked=true;
+    const text=document.createTextNode(mod.label+" ("+mod.korean+")");
+    label.append(input,text);$("modifierChoices").append(label);
+  });
 }
 function selected(name,includeId){
   const chosen=[...document.querySelectorAll(`input[name="${name}"]:checked`)].map(x=>x.value);
@@ -120,18 +147,43 @@ function selected(name,includeId){
 function shuffle(items){
   const copy=[...items];for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}return copy;
 }
+function uniqueByName(items){
+  const map=new Map();
+  items.forEach(item=>{
+    const key=item.name.trim().toLocaleLowerCase("fi");
+    if(!map.has(key))map.set(key,{...item,sourceGups:[...(item.sourceGups||[item.g])]});
+    else{
+      const old=map.get(key);
+      old.sourceGups=[...new Set([...old.sourceGups,...(item.sourceGups||[item.g])])];
+      old.g=old.sourceGups.join(", ");
+    }
+  });
+  return [...map.values()];
+}
 function bagDraw(items,key,type){
   const bagName=type==="tech"?"techBag":"patternBag",keyName=type==="tech"?"techKey":"patternKey";
-  if(state[keyName]!==key||state[bagName].length===0){state[keyName]=key;state[bagName]=shuffle(items);}
-  return state[bagName].pop();
+  if(state[keyName]!==key){
+    state[keyName]=key;state[bagName]=shuffle(items);
+  }else if(state[bagName].length===0){
+    // Uusi kierros alkaa vasta, kun edellisen kierroksen kaikki yksilölliset nimet on arvottu.
+    state[bagName]=shuffle(items);
+  }
+  return state[bagName].pop()||null;
+}
+function categoryAllowed(category){
+  const filter=$("categoryFilter").value;
+  return filter==="Kaikki"||category===filter;
 }
 function techniquePool(gups){
-  return gups.flatMap(g=>(DATA.gups[g].techniques||[]).map(t=>({...t,g,sourceGups:[g]})));
+  const all=gups.flatMap(g=>(DATA.gups[g].techniques||[])
+    .filter(t=>categoryAllowed(t.category))
+    .map(t=>({...t,g,sourceGups:[g]})));
+  return uniqueByName(all);
 }
 function crossPool(gups){
   const stances=new Set(),parts=new Map();
   gups.forEach(g=>(DATA.gups[g].techniques||[]).forEach(t=>{
-    if(!t.cross||!t.cross.stance||!t.cross.action)return;
+    if(!categoryAllowed(t.category)||!t.cross||!t.cross.stance||!t.cross.action)return;
     stances.add(t.cross.stance);
     const partKey=JSON.stringify([t.cross.height||null,t.cross.action]);
     if(!parts.has(partKey))parts.set(partKey,{height:t.cross.height||null,action:t.cross.action,sourceGups:new Set()});
@@ -140,13 +192,34 @@ function crossPool(gups){
   const pool=[];
   for(const stance of stances)for(const part of parts.values()){
     const name=[stance,part.height,part.action].filter(Boolean).join(" ");
-    pool.push({id:"cross:"+stance+":"+(part.height||"")+":"+part.action,name,category:"Ristiinarvonta",g:[...part.sourceGups].join(", "),sourceGups:[...part.sourceGups]});
+    pool.push({id:"cross:"+stance+":"+part.action,name,category:"Käsitekniikat",displayCategory:"Ristiinarvonta",g:[...part.sourceGups].join(", "),sourceGups:[...part.sourceGups]});
   }
-  return pool;
+  return uniqueByName(pool);
 }
-function randomModifier(){
-  const choices=[...document.querySelectorAll("#modifierChoices input:checked")].map(x=>x.value);
-  return choices.length?choices[Math.floor(Math.random()*choices.length)]:null;
+function chooseModifier(item){
+  if($("modifierMode").value!=="random")return null;
+  const selectedIds=[...document.querySelectorAll("#modifierChoices input:checked")].map(x=>x.value);
+  const candidates=(DATA.modifiers||[]).filter(m=>
+    m.enabled&&selectedIds.includes(m.id)&&
+    (m.compatibleCategories||[]).includes(item.category)&&
+    !item.name.toLowerCase().includes(m.korean.toLowerCase())
+  );
+  if(!candidates.length)return null;
+  return candidates[Math.floor(Math.random()*candidates.length)];
+}
+function insertModifier(name,modifier){
+  if(!modifier)return name;
+  // Sijoitetaan määre korkeuden (najunde/kaunde/nopunde) jälkeen, ennen tekniikan toimintoa.
+  const heightPattern=/\b(najunde|kaunde|nopunde)\b/i;
+  const match=heightPattern.exec(name);
+  if(match){
+    const end=match.index+match[0].length;
+    return name.slice(0,end)+" "+modifier.korean+" "+name.slice(end).trim();
+  }
+  // Jos nimessä ei ole korkeutta, lisätään määre asennon jälkeen.
+  const stancePattern=/^(.*?\bso)\s+/i, stance=stancePattern.exec(name);
+  if(stance)return name.slice(0,stance[0].length)+modifier.korean+" "+name.slice(stance[0].length);
+  return modifier.korean+" "+name;
 }
 function selectedVoiceMode(group="voiceMode"){return document.querySelector(`input[name="${group}"]:checked`)?.value||"robot";}
 function speak(text,mode="robot"){
@@ -158,8 +231,9 @@ function speak(text,mode="robot"){
     const done=()=>{if(finished)return;finished=true;resolve();};
     utterance.onend=done;utterance.onerror=done;
     speechSynthesis.speak(utterance);
-    // Varmistus tilanteisiin, joissa selain ei ilmoita puheen päättymisestä.
-    setTimeout(done,Math.max(8000,text.length*350));
+    // Turvakatkaisu vain selaimille, jotka eivät palauta puheen päättymistapahtumaa.
+    const fallback=Math.max(10000,text.length*500);
+    setTimeout(done,fallback);
   });
 }
 function speakPattern(name){
@@ -173,54 +247,73 @@ function drawTechnique(announce=true){
   if(!gups.length){$("technique").textContent="Valitse ensin vähintään yksi gup";$("resultMeta").textContent="";$("techStatus").textContent="Napauta yllä vähintään yhtä vyöarvoa.";return null;}
   const cross=$("includeCross").checked;
   const pool=cross?crossPool(gups):techniquePool(gups);
-  if(!pool.length){$("techStatus").textContent=cross?"Valituista vyöarvoista ei löytynyt ristiinarvontaan määriteltyjä tekniikoita.":"Valituista vyöarvoista ei löytynyt tekniikoita.";return null;}
-  const key=(cross?"cross|":"normal|")+gups.join(",")+"|"+pool.map(x=>x.id).sort().join(",");
+  if(!pool.length){$("techStatus").textContent=cross?"Valituista vyöarvoista ei löytynyt valittuun kategoriaan sopivia ristiinarvontatekniikoita.":"Valituista vyöarvoista ei löytynyt tekniikoita.";return null;}
+  const key=[cross?"cross":"normal",gups.join(","),$("categoryFilter").value,pool.map(x=>x.name).sort().join("|")].join("::");
   const item=bagDraw(pool,key,"tech");if(!item)return null;
-  const modifier=randomModifier(),shown=modifier?modifier+" · "+item.name:item.name;
+  const modifier=chooseModifier(item),shown=insertModifier(item.name,modifier);
   $("technique").textContent=shown;
-  $("resultMeta").textContent=`${item.g}. gup · ${item.category||"Tekniikka"}${modifier?" · lisämääre: "+modifier:""}`;
+  $("resultMeta").textContent=`${item.g}. gup · ${item.displayCategory||item.category||"Tekniikka"}${modifier?" · lisämääre: "+modifier.label:""}`;
+  state.currentTechnique={...item,spokenName:shown};
   if(announce){
     if("speechSynthesis"in window)speechSynthesis.cancel();
-    const repeats=Math.max(1,Math.min(5,Number($("nameRepeats").value)||2));
+    const repeats=Math.max(1,Math.min(5,Number($("nameRepeats").value)||1));
     (async()=>{for(let i=0;i<repeats;i++)await speak(shown);})();
   }
-  return item;
+  return state.currentTechnique;
 }
 function stopCount(message="Laskenta pysäytetty."){
-  state.countRunning=false;state.countToken++;$("startCount").disabled=false;$("stopCount").disabled=true;
-  if("speechSynthesis"in window)speechSynthesis.cancel();$("countStatus").textContent=message;
+  state.countRunning=false;state.countToken++;
+  if(state.sessionTimeout)clearTimeout(state.sessionTimeout);
+  state.sessionTimeout=null;
+  $("startCount").disabled=false;$("stopCount").disabled=true;
+  if("speechSynthesis"in window)speechSynthesis.cancel();
+  $("countStatus").textContent=message;
 }
-function delay(ms,token){
-  return new Promise(resolve=>{const start=Date.now();const tick=()=>{if(!state.countRunning||token!==state.countToken)return resolve(false);const left=ms-(Date.now()-start);if(left<=0)return resolve(true);setTimeout(tick,Math.min(100,left));};tick();});
+function waitMs(ms,token){
+  return new Promise(resolve=>{
+    const started=Date.now();
+    const tick=()=>{
+      if(!state.countRunning||token!==state.countToken)return resolve(false);
+      const left=ms-(Date.now()-started);
+      if(left<=0)return resolve(true);
+      setTimeout(tick,Math.min(100,left));
+    };
+    tick();
+  });
 }
-async function sayAndWait(text,delayMs,token,mode){
+async function sayAndPause(text,delayMs,token,mode){
   if(!state.countRunning||token!==state.countToken)return false;
   await speak(text,mode);
   if(!state.countRunning||token!==state.countToken)return false;
-  return delay(delayMs,token);
+  return waitMs(delayMs,token);
 }
 async function runCounting(token){
   const delayMs=Math.max(500,Math.min(30000,(Number($("commandDelay").value)||2)*1000));
   const changeEvery=Math.max(1,Math.min(100,Number($("changeEvery").value)||8));
   const turnEvery=Math.max(0,Math.min(100,Number($("turnEvery").value)||0));
-  const repeats=Math.max(1,Math.min(5,Number($("nameRepeats").value)||2));
   const mode=selectedVoiceMode();
   let commandNumber=0,commandsSinceChange=0;
   let current=drawTechnique(false);
   if(!current){stopCount("Laskentaa ei voitu aloittaa: tekniikoita ei löytynyt.");return;}
+
+  // Rytmi: tekniikan nimi -> tauko -> hana -> tauko -> dol -> tauko...
+  await speak(current.spokenName,mode);
+  if(!await waitMs(delayMs,token))return;
+
   while(state.countRunning&&token===state.countToken){
-    // Jokainen tekniikan nimen toisto valmistuu ennen seuraavaa toistoa tai komentoa.
-    for(let i=0;i<repeats;i++)if(!await sayAndWait(current.name,delayMs,token,mode))return;
-    if(!state.countRunning||token!==state.countToken)return;
-    // Tekniikan nimi on nyt kokonaan luettu; vasta tämän jälkeen alkaa komentokierto.
+    const command=COMMANDS[commandNumber%COMMANDS.length];
+    if(!await sayAndPause(command,delayMs,token,mode))return;
     commandNumber++;commandsSinceChange++;
-    if(!await sayAndWait(COMMANDS[(commandNumber-1)%COMMANDS.length],delayMs,token,mode))return;
+
     if(turnEvery>0&&commandNumber%turnEvery===0){
-      if(!await sayAndWait("tira tora",delayMs,token,mode))return;
+      if(!await sayAndPause("tira tora",delayMs,token,mode))return;
     }
+
     if(commandsSinceChange>=changeEvery){
-      commandsSinceChange=0;current=drawTechnique(false);
+      commandsSinceChange=0;
+      current=drawTechnique(false);
       if(!current){stopCount("Tekniikoita ei löytynyt lisää.");return;}
+      if(!await sayAndPause(current.spokenName,delayMs,token,mode))return;
     }
     $("countStatus").textContent=`Laskettu ${commandNumber} komentoa · seuraava tekniikka ${changeEvery-commandsSinceChange} komennon kuluttua`;
   }
@@ -229,8 +322,16 @@ $("startCount").onclick=()=>{
   if(state.countRunning)return;
   if(state.intervalRunning)stopInterval("Intervalliajastin pysäytettiin laskennan alkaessa.");
   if(!selected("gup","includeLower").length){$("techStatus").textContent="Valitse ensin vähintään yksi gup.";return;}
+  if("speechSynthesis"in window)speechSynthesis.cancel();
   state.countRunning=true;const token=++state.countToken;
-  $("startCount").disabled=true;$("stopCount").disabled=false;$("countStatus").textContent="Laskenta käynnissä…";
+  $("startCount").disabled=true;$("stopCount").disabled=false;
+  $("countStatus").textContent="Laskenta käynnissä…";
+  const minutes=Math.max(0,Math.min(180,Number($("sessionMinutes").value)||0));
+  if(minutes>0){
+    state.sessionTimeout=setTimeout(()=>{
+      if(state.countRunning&&token===state.countToken)stopCount("Harjoituksen "+minutes+" minuutin aikaraja täyttyi. Harjoitus päättyi.");
+    },minutes*60*1000);
+  }
   runCounting(token).catch(error=>{console.error(error);stopCount("Laskenta keskeytyi virheen vuoksi.");});
 };
 $("stopCount").onclick=()=>stopCount();
@@ -244,27 +345,26 @@ function formatInterval(seconds){
 $("intervalSlider").oninput=()=>{$("intervalValue").textContent=formatInterval(Number($("intervalSlider").value));};
 function stopInterval(message="Ajastin pysäytetty."){
   state.intervalRunning=false;state.intervalToken++;
-  if(state.intervalTimeout)clearTimeout(state.intervalTimeout);state.intervalTimeout=null;
+  if(state.intervalTimeout)clearTimeout(state.intervalTimeout);
+  state.intervalTimeout=null;
   $("startTimerButton").disabled=false;$("stopTimerButton").disabled=true;$("countdown").textContent=message;
 }
-async function runInterval(token,period){
+function startIntervalCycle(token,period){
+  if(!state.intervalRunning||token!==state.intervalToken)return;
+  const endAt=Date.now()+period;
   const tick=()=>{
     if(!state.intervalRunning||token!==state.intervalToken)return;
-    const remaining=Math.max(0,Math.ceil((state.nextAt-Date.now())/1000));
+    const remaining=Math.max(0,Math.ceil((endAt-Date.now())/1000));
     $("countdown").textContent="Seuraava tekniikka "+remaining+" s kuluttua";
-    if(remaining>0){state.intervalTimeout=setTimeout(tick,Math.min(250,Math.max(30,state.nextAt-Date.now())));return;}
-    const item=drawTechnique(true);
-    if(!item){stopInterval("Tekniikoita ei löytynyt.");return;}
-    // Seuraava jakso alkaa vasta arvonnan ja puheen valmistuttua.
+    if(remaining>0){state.intervalTimeout=setTimeout(tick,Math.min(250,endAt-Date.now()));return;}
+    const next=drawTechnique(false);
+    if(!next){stopInterval("Tekniikoita ei löytynyt.");return;}
+    const repeats=Math.max(1,Math.min(5,Number($("nameRepeats").value)||1));
     (async()=>{
-      if("speechSynthesis"in window&&$("voiceEnabled").checked){
-        // drawTechnique hoitaa puheen; odotetaan puhejonon valmistumista ennen seuraavan jakson aloitusta.
-        await new Promise(resolve=>{
-          const check=()=>{if(!state.intervalRunning||token!==state.intervalToken||!speechSynthesis.speaking&&!speechSynthesis.pending)return resolve();setTimeout(check,100);};check();
-        });
+      if($("voiceEnabled").checked&&"speechSynthesis"in window){
+        for(let i=0;i<repeats;i++){if(!state.intervalRunning||token!==state.intervalToken)return;await speak(next.spokenName);}
       }
-      if(!state.intervalRunning||token!==state.intervalToken)return;
-      state.nextAt=Date.now()+period;tick();
+      if(state.intervalRunning&&token===state.intervalToken)startIntervalCycle(token,period);
     })();
   };
   tick();
@@ -273,39 +373,35 @@ $("startTimerButton").onclick=()=>{
   if(state.countRunning)stopCount("Laskenta pysäytettiin intervalliajastimen alkaessa.");
   if(!selected("gup","includeLower").length){$("techStatus").textContent="Valitse ensin vähintään yksi gup.";return;}
   if("speechSynthesis"in window)speechSynthesis.cancel();
-  if(!drawTechnique(false))return;
+  const first=drawTechnique(false);if(!first)return;
   const period=Number($("intervalSlider").value)*1000;
   state.intervalRunning=true;const token=++state.intervalToken;
   $("startTimerButton").disabled=true;$("stopTimerButton").disabled=false;
-  const announce=async()=>{
-    const repeats=Math.max(1,Math.min(5,Number($("nameRepeats").value)||2));
+  const repeats=Math.max(1,Math.min(5,Number($("nameRepeats").value)||1));
+  (async()=>{
     if($("voiceEnabled").checked&&"speechSynthesis"in window){
-      for(let i=0;i<repeats;i++){if(!state.intervalRunning||token!==state.intervalToken)return;await speak($("technique").textContent);}
+      for(let i=0;i<repeats;i++){if(!state.intervalRunning||token!==state.intervalToken)return;await speak(first.spokenName);}
     }
-    if(!state.intervalRunning||token!==state.intervalToken)return;
-    state.nextAt=Date.now()+period;runInterval(token,period);
-  };
-  announce();
+    if(state.intervalRunning&&token===state.intervalToken)startIntervalCycle(token,period);
+  })();
 };
 $("stopTimerButton").onclick=()=>stopInterval();
 $("timerEnabled").onchange=()=>{
   $("timerSettings").hidden=!$("timerEnabled").checked;
   if(!$("timerEnabled").checked)stopInterval();
 };
-
 function drawPattern(){
   $("patternStatus").textContent="";
   const gups=selected("patternGup","patternIncludeLower");
   if(!gups.length){$("patternName").textContent="Valitse ensin vähintään yksi gup";$("patternMeta").textContent="";$("patternStatus").textContent="Valitse vähintään yksi vyöarvo.";return;}
-  const items=gups.map(g=>({g,name:DATA.gups[g].pattern})).filter(x=>x.name);
+  const items=uniqueByName(gups.map(g=>({g,name:DATA.gups[g].pattern})).filter(x=>x.name));
   if(!items.length){$("patternStatus").textContent="Valituille vyöarvoille ei löytynyt liikesarjoja.";return;}
-  const key=gups.join(",")+"|"+items.map(x=>x.name).join("|");
+  const key=gups.join(",")+"|"+items.map(x=>x.name).sort().join("|");
   const item=bagDraw(items,key,"pattern");
   $("patternName").textContent=item.name;$("patternMeta").textContent=`${item.g}. gup`;
   speakPattern(item.name);
 }
 $("drawPattern").onclick=drawPattern;
-
 function switchPage(which){
   const tech=which==="tech";
   $("techPage").hidden=!tech;$("patternPage").hidden=tech;
@@ -315,6 +411,10 @@ function switchPage(which){
   if(!tech&&state.intervalRunning)stopInterval("Ajastin pysäytettiin sivua vaihdettaessa.");
 }
 $("techTab").onclick=()=>switchPage("tech");$("patternTab").onclick=()=>switchPage("pattern");
+$("categoryFilter").onchange=()=>{state.techBag=[];state.techKey="";};
+$("includeCross").onchange=()=>{state.techBag=[];state.techKey="";};
+$("includeLower").onchange=()=>{state.techBag=[];state.techKey="";};
+document.querySelectorAll('input[name="gup"]').forEach(x=>x.addEventListener("change",()=>{state.techBag=[];state.techKey="";}));
 loadData();
 </script>
 </body></html>

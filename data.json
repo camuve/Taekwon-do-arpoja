@@ -6,27 +6,52 @@
         {
           "id": "10-001",
           "name": "Gonnun so palmok najunde makgi",
-          "category": "Käsitekniikat"
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Gonnun so",
+            "height": null,
+            "action": "palmok najunde makgi"
+          }
         },
         {
           "id": "10-002",
           "name": "Gonnun so sonkal najunde bakuro makgi",
-          "category": "Käsitekniikat"
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Gonnun so",
+            "height": null,
+            "action": "sonkal najunde bakuro makgi"
+          }
         },
         {
           "id": "10-003",
           "name": "Gonnun so kaunde an palmok makgi",
-          "category": "Käsitekniikat"
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Gonnun so",
+            "height": "kaunde",
+            "action": "an palmok makgi"
+          }
         },
         {
           "id": "10-004",
           "name": "Niunja so kaunde an palmok makgi",
-          "category": "Käsitekniikat"
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Niunja so",
+            "height": "kaunde",
+            "action": "an palmok makgi"
+          }
         },
         {
           "id": "10-005",
           "name": "Gonnun so kaunde bakat palmok makgi",
-          "category": "Käsitekniikat"
+          "category": "Käsitekniikat",
+          "cross": {
+            "stance": "Gonnun so",
+            "height": "kaunde",
+            "action": "bakat palmok makgi"
+          }
         },
         {
           "id": "10-006",
@@ -756,5 +781,109 @@
       ],
       "pattern": "Choong-Moo"
     }
-  }
+  },
+  "categories": [
+    "Kaikki",
+    "Käsitekniikat",
+    "Jalkatekniikat",
+    "Potkutekniikat"
+  ],
+  "modifiers": [
+    {
+      "id": "twimyo",
+      "label": "Hyppy / lentävä",
+      "korean": "Twimyo",
+      "position": "before-action",
+      "compatibleCategories": [
+        "Jalkatekniikat",
+        "Potkutekniikat"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "twigi",
+      "label": "Hypäten",
+      "korean": "Twigi",
+      "position": "before-action",
+      "compatibleCategories": [
+        "Jalkatekniikat",
+        "Potkutekniikat"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "migulgi",
+      "label": "Liukuen",
+      "korean": "Migulgi",
+      "position": "before-action",
+      "compatibleCategories": [
+        "Käsitekniikat"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "dollyo",
+      "label": "Kiertäen",
+      "korean": "Dollyo",
+      "position": "before-action",
+      "compatibleCategories": [
+        "Käsitekniikat",
+        "Jalkatekniikat",
+        "Potkutekniikat"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "dollimyo",
+      "label": "Ympyränmuotoisesti",
+      "korean": "Dollimyo",
+      "position": "before-action",
+      "compatibleCategories": [
+        "Käsitekniikat"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "miro",
+      "label": "Työntäen",
+      "korean": "Miro",
+      "position": "before-action",
+      "compatibleCategories": [
+        "Käsitekniikat",
+        "Jalkatekniikat",
+        "Potkutekniikat"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "hechyo",
+      "label": "Kiilauttaen",
+      "korean": "Hechyo",
+      "position": "before-action",
+      "compatibleCategories": [
+        "Käsitekniikat"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "noollo",
+      "label": "Painamalla",
+      "korean": "Noollo",
+      "position": "before-action",
+      "compatibleCategories": [
+        "Käsitekniikat"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "kyocha",
+      "label": "Ristikkäin",
+      "korean": "Kyocha",
+      "position": "before-action",
+      "compatibleCategories": [
+        "Käsitekniikat"
+      ],
+      "enabled": true
+    }
+  ]
 }
